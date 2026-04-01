@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest World | Launcher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5ea1ff;
+            --dark: #1a1a1a;
+            --accent: #ff4444;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        /* Branding Section */
+        .hero-section h1 {
+            font-size: 3rem;
+            margin: 0;
+            background: linear-gradient(to right, #5ea1ff, #a2c9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-section p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Avatar Customizer */
+        .customizer {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        input[type="color"], select, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: #333;
+            color: white;
+            outline: none;
+        }
+
+        /* Launch Button */
+        .play-btn {
+            grid-column: span 2;
+            padding: 20px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: #00c853;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 10px 20px rgba(0, 200, 83, 0.3);
+        }
+
+        .play-btn:hover {
+            background: #00e676;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            .play-btn { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero-section">
+        <h1>FOREST WORLD</h1>
+        <p>Experience the ultimate multiplayer adventure. Customize your avatar, chat with friends, and explore the vast forest environment.</p>
+        <img src="https://via.placeholder.com/400x200/5ea1ff/ffffff?text=Game+Preview" alt="Forest World" style="width: 100%; border-radius: 10px; margin-top: 20px;">
+    </div>
+
+    <div class="customizer">
+        <h3>Avatar Setup</h3>
+        
+        <div class="input-group">
+            <label>Player Name</label>
+            <input type="text" id="username" placeholder="Enter Username..." value="GuestPlayer">
+        </div>
+
+        <div class="input-group">
+            <label>Body Color</label>
+            <input type="color" id="bodyColor" value="#111111">
+        </div>
+
+        <div class="input-group">
+            <label>Head Color</label>
+            <input type="color" id="headColor" value="#FFFF00">
+        </div>
+
+        <div class="input-group">
+            <label>Hat Style</label>
+            <select id="hatStyle">
+                <option value="none">None</option>
+                <option value="flat">Flat Cap</option>
+                <option value="top">Top Hat</option>
+                <option value="tall">Tall Hat</option>
+                <option value="cone">Party Hat</option>
+                <option value="crown">Crown</option>
+                <option value="halo">Halo</option>
+            </select>
+        </div>
+    </div>
+
+    <button class="play-btn" onclick="launchGame()">Play Now</button>
+</div>
+
+<script>
+    function launchGame() {
+        // Collect data from the launcher
+        const settings = {
+            name: document.getElementById('username').value,
+            body: document.getElementById('bodyColor').value,
+            head: document.getElementById('headColor').value,
+            hat: document.getElementById('hatStyle').value
+        };
+
+        // Save to LocalStorage so the game page can read it
+        localStorage.setItem('forestWorldSettings', JSON.stringify(settings));
+
+        // Redirect to your main game file
+        window.location.href = 'index (23).html';
+    }
+</script>
+
+</body>
+</html>
